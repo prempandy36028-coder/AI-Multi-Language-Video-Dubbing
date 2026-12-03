@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaVideo AI - Multi-Language Video Dubbing Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #09090b;
+            --card-bg: #121215;
+            --card-surface: #18181c;
+            --card-border: #27272a;
+            --card-border-hover: #3f3f46;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-light: rgba(99, 102, 241, 0.15);
+            --accent: #06b6d4;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --input-bg: #09090b;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 100% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(9, 9, 11, 0.85);
+            border-bottom: 1px solid var(--card-border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-surface);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        .auth-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .user-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--card-border-hover);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: tabFadeIn 0.3s ease;
+        }
+
+        @keyframes tabFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Header */
+        .hero-banner {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .hero-banner h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid Layout */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.5);
+            /* Prevent height collapse/expansion blink */
+            min-height: 200px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Source Selector Tabs */
+        .source-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+        }
+
+        .source-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .source-tab-btn.active {
+            background: var(--card-surface);
+            color: #ffffff;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Input panels */
+        .source-panel {
+            display: none;
+        }
+
+        .source-panel.active {
+            display: block;
+        }
+
+        /* Dropzone */
+        .dropzone {
+            border: 2px dashed var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .dropzone-icon {
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .dropzone p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .dropzone span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .selected-file-info {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: var(--card-surface);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--card-border);
+            font-size: 12px;
+            color: var(--text-main);
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Input fields */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        /* YouTube Search Grid */
+        .yt-search-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .yt-results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-top: 10px;
+        }
+
+        .yt-result-card {
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .yt-result-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .yt-result-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .yt-result-thumb {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .yt-result-details {
+            padding: 8px;
+        }
+
+        .yt-result-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .yt-result-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Progress & Status Card */
+        .status-box {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 20px;
+            /* Prevent layout shift: always occupy space, fade in/out */
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            padding: 0 16px;
+            margin-top: 0;
+            transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, margin-top 0.3s ease;
+        }
+
+        .status-box.visible {
+            max-height: 200px;
+            opacity: 1;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--card-surface);
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .status-pill.processing {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .status-pill.processing .status-dot {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        .status-pill.completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+        .status-pill.completed .status-dot {
+            background: var(--success);
+        }
+
+        .status-pill.failed {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error);
+        }
+        .status-pill.failed .status-dot {
+            background: var(--error);
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: var(--card-border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-gradient);
+            transition: width 0.4s ease;
+        }
+
+        .status-text {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* Video Player Stage */
+        .player-stage {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .video-player-wrapper {
+            width: 100%;
+            height: 360px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #0d0d11;
+            border: 1px solid var(--card-border);
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Lock height so layout never shifts */
+            min-height: 360px;
+        }
+
+        #main-video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #main-video-player.ready {
+            opacity: 1;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #000;
+        }
+
+        .player-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #0d0d11;
+            color: var(--text-muted);
+            gap: 12px;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .player-placeholder.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .player-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px;
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .badge-cloudinary {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.3);
+            color: var(--accent);
+        }
+
+        /* Library / My Videos Dashboard */
+        .library-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+            animation: cardFadeIn 0.35s ease both;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-card:hover {
+            border-color: var(--card-border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-video-box {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            min-height: 180px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .card-video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 140px;
+        }
+
+        .card-video-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state svg {
+            margin-bottom: 16px;
+            color: var(--card-border-hover);
+        }
+
+        /* Auth Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .auth-modal {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            position: relative;
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 24px;
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .auth-tab-btn.active {
+            color: #ffffff;
+            border-bottom-color: var(--primary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .auth-alert {
+            display: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .auth-alert.error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--error);
+        }
+
+        /* Floating AI Chatbot */
+        .chat-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+            z-index: 500;
+            transition: transform 0.2s;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 92px;
+            right: 28px;
+            width: 380px;
+            height: 520px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            display: none;
+            flex-direction: column;
+            z-index: 500;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-surface);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .chat-msg.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-bar {
+            padding: 12px 14px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            gap: 8px;
+            background: var(--card-surface);
+        }
+
+        .chat-input-bar input {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div id="backend-offline-banner" style="display:none; background: #7f1d1d; color: #fecaca; padding: 12px 24px; text-align: center; font-size: 13px; font-weight: 500; border-bottom: 1px solid #ef4444; z-index: 9999;">
+        ⚠️ <strong>Backend Server Disconnected:</strong> Please run <code>.venv\Scripts\activate; python app.py</code> in PowerShell to connect to the backend.
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </div>
+            <span>LinguaVideo AI</span>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-btn active" id="tab-btn-studio" onclick="switchNavTab('studio')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Convert Video
+            </button>
+            <button class="nav-btn" id="tab-btn-library" onclick="switchNavTab('library')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                My Converted Videos
+            </button>
+        </div>
+
+        <div class="auth-bar" id="auth-bar">
+            <!-- Populated via JavaScript (User profile or Login button) -->
+            <button class="btn-primary" onclick="openAuthModal('login')">Sign In</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- TAB 1: STUDIO CONVERTER -->
+        <div id="tab-studio" class="tab-content active">
+            <div class="hero-banner">
+                <h1>AI Multi-Language Video Dubbing</h1>
+                <p>Upload a video or search YouTube, translate voiceover into 25+ languages with synchronized subtitles, and watch instantly on the website.</p>
+            </div>
+
+            <div class="studio-grid">
+                <!-- Left Column: Input Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            1. Select Video Source
+                        </div>
+                        <div class="card-subtitle">Choose how you want to provide your video</div>
+                    </div>
+
+                    <!-- Source Selector Tabs -->
+                    <div class="source-tabs">
+                        <button class="source-tab-btn active" id="btn-src-upload" onclick="switchSourceTab('upload')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            File Upload
+                        </button>
+                        <button class="source-tab-btn" id="btn-src-yt-link" onclick="switchSourceTab('yt-link')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                            YouTube Link
+                        </button>
+                        <button class="source-tab-btn" id="btn-src-yt-search" onclick="switchSourceTab('yt-search')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            Search YouTube
+                        </button>
+                    </div>
+
+                    <!-- Panel 1: File Upload -->
+                    <div class="source-panel active" id="panel-upload">
+                        <div class="dropzone" id="dropzone" onclick="document.getElementById('video-file-input').click()">
+                            <div class="dropzone-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            </div>
+                            <p><span>Click to upload</span> or drag and drop video</p>
+                            <p style="font-size: 11px; margin-top: 6px;">Supported: MP4, MKV, MOV (Up to 100MB)</p>
+                        </div>
+                        <input type="file" id="video-file-input" accept="video/mp4,video/mkv,video/quicktime" style="display: none;" onchange="handleFileSelected(this.files[0])">
+                        
+                        <div class="selected-file-info" id="selected-file-info">
+                            <span id="selected-file-name">filename.mp4</span>
+                            <span id="selected-file-size" style="color: var(--text-muted);">0 MB</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: YouTube Link -->
+                    <div class="source-panel" id="panel-yt-link">
+                        <div class="form-group">
+                            <label>YouTube Video Link</label>
+                            <input type="text" id="yt-link-input" placeholder="https://www.youtube.com/watch?v=..." oninput="handleYouTubeLinkInput(this.value)">
+                        </div>
+                        <div id="yt-link-preview" style="display:none; margin-top: 10px; background: var(--card-surface); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--card-border); font-size: 12px;">
+                            Link detected and ready for conversion!
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: YouTube Search -->
+                    <div class="source-panel" id="panel-yt-search">
+                        <div class="yt-search-bar">
+                            <input type="text" id="yt-search-input" placeholder="Search YouTube (e.g. Python tutorial, travel vlog)..." onkeypress="if(event.key==='Enter') executeYouTubeSearch()">
+                            <button class="btn-primary" onclick="executeYouTubeSearch()">Search</button>
+                        </div>
+                        <div class="yt-results-grid" id="yt-results-grid">
+                            <!-- Populated with search cards -->
+                        </div>
+                    </div>
+
+                    <!-- Target Language Selection -->
+                    <div class="form-group" style="margin-top: 24px;">
+                        <label>2. Target Dubbing Language</label>
+                        <select id="target-language-select">
+                            <option value="">-- Choose Target Language --</option>
+                            <option value="en">English (en)</option>
+                            <option value="es">Spanish (es)</option>
+                            <option value="fr">French (fr)</option>
+                            <option value="de">German (de)</option>
+                            <option value="ja">Japanese (ja)</option>
+                            <option value="hi">Hindi (hi)</option>
+                            <option value="te">Telugu (te)</option>
+                            <option value="ta">Tamil (ta)</option>
+                            <option value="kn">Kannada (kn)</option>
+                            <option value="bn">Bengali (bn)</option>
+                            <option value="ml">Malayalam (ml)</option>
+                            <option value="mr">Marathi (mr)</option>
+                            <option value="gu">Gujarati (gu)</option>
+                            <option value="pa">Punjabi (pa)</option>
+                            <option value="ur">Urdu (ur)</option>
+                            <option value="zh-CN">Chinese (Mandarin) (zh-CN)</option>
+                            <option value="ko">Korean (ko)</option>
+                            <option value="ru">Russian (ru)</option>
+                            <option value="pt">Portuguese (pt)</option>
+                            <option value="it">Italian (it)</option>
+                            <option value="ar">Arabic (ar)</option>
+                            <option value="tr">Turkish (tr)</option>
+                            <option value="nl">Dutch (nl)</option>
+                            <option value="pl">Polish (pl)</option>
+                            <option value="th">Thai (th)</option>
+                            <option value="vi">Vietnamese (vi)</option>
+                            <option value="id">Indonesian (id)</option>
+                        </select>
+                    </div>
+
+                    <!-- Optional Title -->
+                    <div class="form-group">
+                        <label>Custom Title (Optional)</label>
+                        <input type="text" id="video-title-input" placeholder="Give your converted video a title...">
+                    </div>
+
+                    <!-- Action Button -->
+                    <button class="btn-primary" id="start-convert-btn" style="width: 100%; padding: 14px; font-size: 15px;" onclick="startConversion()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Start AI Dubbing & Translation
+                    </button>
+
+                    <!-- Real-time Status Card -->
+                    <div class="status-box" id="conversion-status-box">
+                        <div class="status-header">
+                            <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">PIPELINE STATUS</span>
+                            <div class="status-pill processing" id="status-pill">
+                                <div class="status-dot"></div>
+                                <span id="status-pill-text">Processing</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                        </div>
+                        <div class="status-text" id="status-message">Initializing conversion pipeline...</div>
+                        <div id="conversion-complete-actions" style="display: none; margin-top: 14px; gap: 10px;">
+                            <button class="btn-primary" style="padding: 8px 14px; font-size: 13px;" onclick="scrollToPlayer()">
+                                ▶ Watch in Studio Player
+                            </button>
+                            <button class="btn-outline" style="padding: 8px 14px; font-size: 13px;" onclick="switchNavTab('library')">
+                                📁 View in My Converted Videos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Video Player Stage -->
+                <div class="card player-stage">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                            Live In-Website Player
+                        </div>
+                        <div class="card-subtitle">Watch your converted video as soon as processing completes</div>
+                    </div>
+
+                    <div class="video-player-wrapper">
+                        <video id="main-video-player" controls preload="metadata">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="player-placeholder" id="player-placeholder">
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                            <span style="font-size: 13px; font-weight: 500;">Converted video will play here</span>
+                        </div>
+                    </div>
+
+                    <div class="player-meta" id="player-meta">
+                        <div>
+                            <div id="player-title" style="font-size: 14px; font-weight: 600; color: #fff;">No video loaded</div>
+                            <div id="player-lang" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Convert a video to play it here</div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button id="download-video-btn" class="btn-outline" style="display: none;" onclick="downloadCurrentLoadedVideo()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download
+                            </button>
+                            <button id="chat-with-current-video-btn" class="btn-outline" style="display: none;" onclick="openChatForCurrentVideo()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"></path></svg>
+                                Ask AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: MY CONVERTED VIDEOS LIBRARY -->
+        <div id="tab-library" class="tab-content">
+            <div class="library-header">
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 700; color: #ffffff;">My Converted Videos</h2>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">All your converted videos stored in database and Cloudinary</p>
+                </div>
+                <button class="btn-outline" onclick="loadUserVideos()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="library-grid" id="library-grid">
+                <!-- Video cards rendered dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Auth Modal (Login / Sign Up) -->
+    <div class="modal-backdrop" id="auth-modal-backdrop">
+        <div class="auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="auth-tab-login" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab-btn" id="auth-tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+            </div>
+
+            <div class="auth-alert error" id="auth-alert"></div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="group-username" style="display: none;">
+                    <label>Username</label>
+                    <input type="text" id="auth-username" placeholder="e.g. alex24">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="text" id="auth-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" style="width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: #fff; outline:none;" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" id="auth-submit-btn" style="width: 100%; padding: 12px; margin-top: 10px;">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating AI Assistant Chat Window -->
+    <div class="chat-toggle" onclick="toggleChatWindow()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"></path></svg>
+    </div>
+
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <div>
+                <span style="font-size: 13px; font-weight: 600; color: #fff;">Video AI Assistant</span>
+                <span id="chat-video-badge" style="display: block; font-size: 10px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px;">Context: General</span>
+            </div>
+            <button class="btn-outline" style="padding: 4px 8px; border: none;" onclick="toggleChatWindow()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg bot">Hi! I can answer questions about your converted video's content and transcripts. Ask me anything!</div>
+        </div>
+        <div class="chat-input-bar">
+            <input type="text" id="chat-user-input" placeholder="Ask a question about the video..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn-primary" style="padding: 8px 12px;" onclick="sendChatMessage()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Auto-point to Flask backend (port 5000) even when opened via VS Code Live Server (port 5500) or file://
+        const API_BASE = (window.location.port === '5000') 
+            ? '' 
+            : 'http://127.0.0.1:5000';
+
+        // Application State
+        let authToken = localStorage.getItem('lingua_token');
+        let currentUser = null;
+        try {
+            const savedUser = localStorage.getItem('lingua_user');
+            if (savedUser) currentUser = JSON.parse(savedUser);
+        } catch (e) {
+            currentUser = null;
+        }
+
+        let selectedFile = null;
+        let selectedYouTubeUrl = null;
+        let currentSourceType = 'upload'; // 'upload', 'youtube'
+        let currentVideoContextKey = null;
+        let currentLoadedVideo = null;
+        let activePollingInterval = null;
+        let currentTab = 'studio';
+        let _loadVideosTimer = null;  // debounce guard
+        let _loadVideosAbort = null;  // abort competing fetches
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render cached user session immediately (no delay/no blink)
+            renderAuthBar(currentUser);
+
+            checkServerHealth();
+            fetchLanguages();
+            checkCurrentUser();
+            setupDropzone();
+
+            // Check if an active conversion was in progress
+            const activeTaskId = localStorage.getItem('lingua_active_task_id');
+            if (activeTaskId) {
+                const statusBox = document.getElementById('conversion-status-box');
+                if (statusBox) statusBox.classList.add('visible');
+                const startBtn = document.getElementById('start-convert-btn');
+                if (startBtn) startBtn.disabled = true;
+                // Force studio tab so user can see conversion progress
+                currentTab = '';
+                switchNavTab('studio');
+                pollConversionProgress(activeTaskId);
+            } else {
+                // Restore active tab from localStorage if previously selected
+                const savedTab = localStorage.getItem('lingua_active_tab') || 'studio';
+                if (savedTab !== 'studio') {
+                    currentTab = '';
+                    switchNavTab(savedTab);
+                }
+            }
+
+            // Health check every 30s (lightweight endpoint, not /languages)
+            setInterval(checkServerHealth, 30000);
+        });
+
+        async function checkServerHealth() {
+            const banner = document.getElementById('backend-offline-banner');
+            try {
+                const res = await fetch(`${API_BASE}/api/health`, { method: 'GET' });
+                if (res.ok) {
+                    if (banner) banner.style.display = 'none';
+                    return true;
+                }
+            } catch (e) {
+                if (banner) banner.style.display = 'block';
+                return false;
+            }
+        }
+
+        // -------------------------------------------------------------
+        // AUTHENTICATION & USER MANAGEMENT
+        // -------------------------------------------------------------
+
+        async function checkCurrentUser() {
+            if (!authToken) {
+                currentUser = null;
+                renderAuthBar(null);
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    currentUser = data.user;
+                    localStorage.setItem('lingua_user', JSON.stringify(currentUser));
+                    renderAuthBar(currentUser);
+                    if (currentTab === 'library') {
+                        loadUserVideos();
+                    }
+                } else if (res.status === 401) {
+                    // Only log out if backend explicitly rejected the token as invalid/expired
+                    logout();
+                }
+            } catch (e) {
+                console.warn("Auth check warning:", e);
+                // DO NOT logout on transient network error or server busy
+            }
+        }
+
+        function renderAuthBar(user) {
+            const authBar = document.getElementById('auth-bar');
+            if (user) {
+                authBar.innerHTML = `
+                    <div class="user-badge">
+                        <div class="user-avatar">${user.username ? user.username.charAt(0).toUpperCase() : 'U'}</div>
+                        <span>${user.username || user.email}</span>
+                    </div>
+                    <button class="btn-outline" onclick="logout()">Sign Out</button>
+                `;
+            } else {
+                authBar.innerHTML = `
+                    <button class="btn-outline" onclick="openAuthModal('login')">Sign In</button>
+                    <button class="btn-primary" onclick="openAuthModal('signup')">Sign Up</button>
+                `;
+            }
+        }
+
+        function openAuthModal(mode = 'login') {
+            document.getElementById('auth-modal-backdrop').classList.add('active');
+            switchAuthTab(mode);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal-backdrop').classList.remove('active');
+            document.getElementById('auth-alert').style.display = 'none';
+        }
+
+        let currentAuthMode = 'login';
+        function switchAuthTab(mode) {
+            currentAuthMode = mode;
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabSignup = document.getElementById('auth-tab-signup');
+            const groupUsername = document.getElementById('group-username');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const alertBox = document.getElementById('auth-alert');
+            alertBox.style.display = 'none';
+
+            if (mode === 'signup') {
+                tabLogin.classList.remove('active');
+                tabSignup.classList.add('active');
+                groupUsername.style.display = 'block';
+                submitBtn.textContent = 'Create Account';
+            } else {
+                tabLogin.classList.add('active');
+                tabSignup.classList.remove('active');
+                groupUsername.style.display = 'none';
+                submitBtn.textContent = 'Sign In';
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            const username = document.getElementById('auth-username').value.trim();
+            const alertBox = document.getElementById('auth-alert');
+
+            alertBox.style.display = 'none';
+
+            const endpoint = currentAuthMode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+            const payload = currentAuthMode === 'signup' ? { email, username, password } : { email, password };
+
+            try {
+                const res = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('lingua_token', authToken);
+                    localStorage.setItem('lingua_user', JSON.stringify(currentUser));
+                    renderAuthBar(currentUser);
+                    closeAuthModal();
+                    if (currentTab === 'library') {
+                        loadUserVideos();
+                    }
+                } else {
+                    alertBox.textContent = data.error || 'Authentication failed.';
+                    alertBox.style.display = 'block';
+                }
+            } catch (err) {
+                alertBox.textContent = 'Failed to connect to the authentication server.';
+                alertBox.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            authToken = null;
+            localStorage.removeItem('lingua_token');
+            localStorage.removeItem('lingua_user');
+            renderAuthBar(null);
+            const grid = document.getElementById('library-grid');
+            if (grid) grid.innerHTML = '';
+            // Force tab switch even if already on studio
+            currentTab = '';
+            switchNavTab('studio');
+        }
+
+        // -------------------------------------------------------------
+        // NAVIGATION & SOURCE TABS
+        // -------------------------------------------------------------
+
+        function switchNavTab(tabName) {
+            localStorage.setItem('lingua_active_tab', tabName);
+
+            // Skip if already on this tab (prevents re-trigger blink)
+            if (currentTab === tabName) return;
+            currentTab = tabName;
+
+            // Swap tabs without re-triggering CSS animations
+            const studioTab = document.getElementById('tab-studio');
+            const libraryTab = document.getElementById('tab-library');
+
+            document.getElementById('tab-btn-studio').classList.toggle('active', tabName === 'studio');
+            document.getElementById('tab-btn-library').classList.toggle('active', tabName === 'library');
+
+            if (tabName === 'studio') {
+                libraryTab.classList.remove('active');
+                // Use requestAnimationFrame to batch the DOM change
+                requestAnimationFrame(() => studioTab.classList.add('active'));
+            } else {
+                studioTab.classList.remove('active');
+                requestAnimationFrame(() => libraryTab.classList.add('active'));
+            }
+
+            if (tabName === 'library') {
+                if (!authToken && !currentUser) {
+                    openAuthModal('login');
+                } else {
+                    loadUserVideos();
+                }
+            }
+        }
+
+        function switchSourceTab(source) {
+            currentSourceType = source === 'upload' ? 'upload' : 'youtube';
+            document.getElementById('btn-src-upload').classList.toggle('active', source === 'upload');
+            document.getElementById('btn-src-yt-link').classList.toggle('active', source === 'yt-link');
+            document.getElementById('btn-src-yt-search').classList.toggle('active', source === 'yt-search');
+
+            document.getElementById('panel-upload').classList.toggle('active', source === 'upload');
+            document.getElementById('panel-yt-link').classList.toggle('active', source === 'yt-link');
+            document.getElementById('panel-yt-search').classList.toggle('active', source === 'yt-search');
+        }
+
+        // -------------------------------------------------------------
+        // VIDEO SOURCES (UPLOAD, LINK, SEARCH)
+        // -------------------------------------------------------------
+
+        function setupDropzone() {
+            const dropzone = document.getElementById('dropzone');
+            ['dragenter', 'dragover'].forEach(name => {
+                dropzone.addEventListener(name, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(name => {
+                dropzone.addEventListener(name, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                });
+            });
+            dropzone.addEventListener('drop', (e) => {
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleFileSelected(e.dataTransfer.files[0]);
+                }
+            });
+        }
+
+        function handleFileSelected(file) {
+            if (!file) return;
+            selectedFile = file;
+            selectedYouTubeUrl = null;
+            document.getElementById('selected-file-info').style.display = 'flex';
+            document.getElementById('selected-file-name').textContent = file.name;
+            document.getElementById('selected-file-size').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+            if (!document.getElementById('video-title-input').value) {
+                document.getElementById('video-title-input').value = file.name.replace(/\.[^/.]+$/, "");
+            }
+        }
+
+        function handleYouTubeLinkInput(val) {
+            const trimmed = val.trim();
+            const preview = document.getElementById('yt-link-preview');
+            if (trimmed.includes('youtube.com/') || trimmed.includes('youtu.be/')) {
+                selectedYouTubeUrl = trimmed;
+                selectedFile = null;
+                preview.style.display = 'block';
+                preview.textContent = 'YouTube URL ready to download & convert.';
+            } else {
+                selectedYouTubeUrl = null;
+                preview.style.display = 'none';
+            }
+        }
+
+        async function executeYouTubeSearch() {
+            const query = document.getElementById('yt-search-input').value.trim();
+            if (!query) return;
+
+            const grid = document.getElementById('yt-results-grid');
+            grid.innerHTML = '<div style="grid-column: 1/-1; padding: 12px; font-size: 12px; color: var(--text-muted); text-align: center;">Searching YouTube...</div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/api/youtube/search?q=${encodeURIComponent(query)}`);
+                const data = await res.json();
+                grid.innerHTML = '';
+
+                if (!data.results || data.results.length === 0) {
+                    grid.innerHTML = '<div style="grid-column: 1/-1; padding: 12px; font-size: 12px; color: var(--text-muted); text-align: center;">No YouTube videos found.</div>';
+                    return;
+                }
+
+                data.results.forEach(video => {
+                    const card = document.createElement('div');
+                    card.className = 'yt-result-card';
+                    card.onclick = () => selectYouTubeSearchResult(video, card);
+                    card.innerHTML = `
+                        <img src="${video.thumbnail || 'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'}" class="yt-result-thumb" alt="thumbnail">
+                        <div class="yt-result-details">
+                            <div class="yt-result-title" title="${video.title}">${video.title}</div>
+                            <div class="yt-result-meta">
+                                <span>${video.channel}</span>
+                                <span>${video.duration_string || ''}</span>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; padding: 12px; font-size: 12px; color: var(--error); text-align: center;">Failed to search YouTube.</div>';
+            }
+        }
+
+        function selectYouTubeSearchResult(video, cardElement) {
+            document.querySelectorAll('.yt-result-card').forEach(c => c.classList.remove('selected'));
+            cardElement.classList.add('selected');
+            selectedYouTubeUrl = video.url;
+            selectedFile = null;
+            document.getElementById('video-title-input').value = video.title;
+        }
+
+        // -------------------------------------------------------------
+        // LANGUAGES & VIDEO CONVERSION
+        // -------------------------------------------------------------
+
+        async function fetchLanguages() {
+            const select = document.getElementById('target-language-select');
+            try {
+                const res = await fetch(`${API_BASE}/languages`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.languages && Object.keys(data.languages).length > 0) {
+                        select.innerHTML = '<option value="">-- Choose Target Language --</option>';
+                        Object.entries(data.languages).forEach(([name, code]) => {
+                            const opt = document.createElement('option');
+                            opt.value = code;
+                            opt.textContent = `${name} (${code})`;
+                            select.appendChild(opt);
+                        });
+                    }
+                }
+            } catch (err) {
+                // If fetch fails or backend is starting, preserve the pre-populated languages
+                console.warn("Backend not yet reachable; keeping default languages.");
+            }
+        }
+
+        async function startConversion() {
+            if (!authToken && !currentUser) {
+                openAuthModal('login');
+                return;
+            }
+
+            const langSelect = document.getElementById('target-language-select');
+            const langCode = langSelect.value;
+            if (!langCode) {
+                alert('Please select a target dubbing language.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('language', langCode);
+            formData.append('title', document.getElementById('video-title-input').value.trim());
+
+            if (currentSourceType === 'upload') {
+                if (!selectedFile) {
+                    alert('Please select or drag a video file to upload.');
+                    return;
+                }
+                formData.append('source_type', 'upload');
+                formData.append('video', selectedFile);
+            } else {
+                if (!selectedYouTubeUrl) {
+                    alert('Please provide or select a YouTube video.');
+                    return;
+                }
+                formData.append('source_type', 'youtube');
+                formData.append('youtube_url', selectedYouTubeUrl);
+            }
+
+            const startBtn = document.getElementById('start-convert-btn');
+            startBtn.disabled = true;
+
+            const statusBox = document.getElementById('conversion-status-box');
+            statusBox.classList.add('visible');
+            updateStatusBox(5, 'Uploading and initiating conversion pipeline...', 'processing');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/videos/convert`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` },
+                    body: formData
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    localStorage.setItem('lingua_active_task_id', data.video_id);
+                    pollConversionProgress(data.video_id);
+                } else {
+                    localStorage.removeItem('lingua_active_task_id');
+                    updateStatusBox(0, data.error || 'Failed to start conversion.', 'failed');
+                    startBtn.disabled = false;
+                }
+            } catch (err) {
+                localStorage.removeItem('lingua_active_task_id');
+                updateStatusBox(0, 'Network error while starting conversion.', 'failed');
+                startBtn.disabled = false;
+            }
+        }
+
+        function updateStatusBox(progress, message, state = 'processing') {
+            const pill = document.getElementById('status-pill');
+            const pillText = document.getElementById('status-pill-text');
+            const fill = document.getElementById('progress-bar-fill');
+            const msg = document.getElementById('status-message');
+            const completeActions = document.getElementById('conversion-complete-actions');
+
+            pill.className = `status-pill ${state}`;
+            pillText.textContent = state;
+            fill.style.width = `${progress}%`;
+            msg.textContent = message;
+
+            if (completeActions) {
+                completeActions.style.display = (state === 'completed') ? 'flex' : 'none';
+            }
+        }
+
+        function scrollToPlayer() {
+            const playerStage = document.querySelector('.player-stage');
+            if (playerStage) {
+                playerStage.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function pollConversionProgress(videoId) {
+            if (activePollingInterval) clearInterval(activePollingInterval);
+
+            activePollingInterval = setInterval(async () => {
+                try {
+                    const res = await fetch(`${API_BASE}/api/videos/${videoId}/status`);
+                    const data = await res.json();
+
+                    if (data.status === 'processing' || data.status === 'pending') {
+                        updateStatusBox(data.progress || 30, data.status_message || 'Processing video...', 'processing');
+                    } else if (data.status === 'completed') {
+                        clearInterval(activePollingInterval);
+                        activePollingInterval = null;
+                        localStorage.removeItem('lingua_active_task_id');
+                        updateStatusBox(100, data.status_message || 'Video successfully converted! Ready to watch.', 'completed');
+                        document.getElementById('start-convert-btn').disabled = false;
+
+                        // Play video immediately in the in-website player
+                        loadVideoIntoMainPlayer(data);
+                        loadUserVideos();
+                    } else if (data.status === 'failed') {
+                        clearInterval(activePollingInterval);
+                        activePollingInterval = null;
+                        localStorage.removeItem('lingua_active_task_id');
+                        updateStatusBox(100, data.status_message || 'Conversion failed.', 'failed');
+                        document.getElementById('start-convert-btn').disabled = false;
+                    }
+                } catch (e) {
+                    console.error("Polling error:", e);
+                }
+            }, 2000);
+        }
+
+        function loadVideoIntoMainPlayer(video) {
+            const player = document.getElementById('main-video-player');
+            const placeholder = document.getElementById('player-placeholder');
+            const titleElem = document.getElementById('player-title');
+            const langElem = document.getElementById('player-lang');
+            const dlBtn = document.getElementById('download-video-btn');
+            const chatBtn = document.getElementById('chat-with-current-video-btn');
+
+            let videoSrc = video.video_url || '';
+            if (videoSrc.startsWith('/api/')) {
+                videoSrc = `${API_BASE}${videoSrc}`;
+            }
+
+            // Reset player opacity before loading new source
+            player.classList.remove('ready');
+
+            player.src = videoSrc;
+            player.load();
+
+            // Fade in player smoothly once video data is ready
+            player.addEventListener('loadeddata', function onLoaded() {
+                player.removeEventListener('loadeddata', onLoaded);
+                if (placeholder) placeholder.classList.add('hidden');
+                player.classList.add('ready');
+                player.play().catch(e => console.log("Autoplay blocked by browser policy:", e));
+            }, { once: true });
+
+            // Fallback: if loadeddata doesn't fire in 3s, show anyway
+            setTimeout(() => {
+                if (!player.classList.contains('ready')) {
+                    if (placeholder) placeholder.classList.add('hidden');
+                    player.classList.add('ready');
+                }
+            }, 3000);
+
+            titleElem.textContent = video.title;
+            const isCloudinary = videoSrc.includes('cloudinary');
+            langElem.innerHTML = `
+                <span class="badge">${video.target_language}</span>
+                ${isCloudinary ? '<span class="badge badge-cloudinary">Cloudinary Hosted</span>' : '<span class="badge">Local Stream</span>'}
+            `;
+
+            currentLoadedVideo = video;
+            dlBtn.style.display = 'inline-flex';
+            chatBtn.style.display = 'inline-flex';
+
+            currentVideoContextKey = `${video.original_filename || video.title}_${video.id}`;
+            document.getElementById('chat-video-badge').textContent = `Context: ${video.title}`;
+        }
+
+        function downloadCurrentLoadedVideo() {
+            if (!currentLoadedVideo) return;
+            let videoSrc = currentLoadedVideo.video_url || '';
+            const title = (currentLoadedVideo.title || 'converted_video').replace(/[^a-zA-Z0-9_-]/g, '_');
+            downloadVideoFile(videoSrc, `${title}.mp4`);
+        }
+
+        function downloadVideoFile(url, filename = 'converted_video.mp4') {
+            if (!url) return;
+
+            // Normalize URL with API_BASE if local relative path
+            let fullUrl = url;
+            if (fullUrl.startsWith('/api/')) {
+                fullUrl = `${API_BASE}${fullUrl}`;
+            }
+
+            // 1. Cloudinary: insert fl_attachment to force Cloudinary to send Content-Disposition: attachment header
+            if (fullUrl.includes('cloudinary.com') && fullUrl.includes('/upload/')) {
+                let dlUrl = fullUrl;
+                if (!dlUrl.includes('fl_attachment')) {
+                    dlUrl = dlUrl.replace('/upload/', '/upload/fl_attachment/');
+                }
+                const a = document.createElement('a');
+                a.href = dlUrl;
+                a.setAttribute('download', filename);
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+
+            // 2. Local backend: use the /api/videos/download/ endpoint which sends attachment headers
+            if (fullUrl.includes('/api/videos/stream/')) {
+                const dlUrl = fullUrl.replace('/api/videos/stream/', '/api/videos/download/');
+                const a = document.createElement('a');
+                a.href = dlUrl;
+                a.setAttribute('download', filename);
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+
+            // 3. Fallback: direct anchor download
+            const a = document.createElement('a');
+            a.href = fullUrl;
+            a.setAttribute('download', filename);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // -------------------------------------------------------------
+        // USER VIDEO GALLERY (MY CONVERTED VIDEOS)
+        // -------------------------------------------------------------
+
+        async function loadUserVideos() {
+            if (!currentUser || !authToken) return;
+            if (_loadVideosTimer) clearTimeout(_loadVideosTimer);
+            _loadVideosTimer = setTimeout(async () => {
+                _loadVideosTimer = null;
+                const grid = document.getElementById('library-grid');
+                if (!grid) return;
+
+                try {
+                    const res = await fetch(`${API_BASE}/api/videos/my-videos`, {
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    });
+                    const data = await res.json();
+
+                    // Build all new content in a DocumentFragment (off-screen) to prevent blink
+                    const fragment = document.createDocumentFragment();
+
+                    if (!data.videos || data.videos.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.className = 'empty-state';
+                        empty.innerHTML = `
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                            <h3 style="font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 6px;">No converted videos yet</h3>
+                            <p style="font-size: 13px;">Use the Convert Video studio to translate and dub your first video.</p>
+                            <button class="btn-primary" style="margin-top: 16px;" onclick="switchNavTab('studio')">Convert Now</button>
+                        `;
+                        fragment.appendChild(empty);
+                    } else {
+                        data.videos.forEach(video => {
+                            let videoSrc = video.video_url || '';
+                            if (videoSrc.startsWith('/api/')) {
+                                videoSrc = `${API_BASE}${videoSrc}`;
+                            }
+                            const isCloudinary = videoSrc.includes('cloudinary');
+                            const isProcessing = video.status === 'processing' || video.status === 'pending';
+                            const card = document.createElement('div');
+                            card.className = 'video-card';
+
+                            if (isProcessing) {
+                                card.innerHTML = `
+                                    <div class="card-video-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0e0e13; color: var(--text-muted); gap: 10px; border-bottom: 1px solid var(--card-border);">
+                                        <div class="status-dot" style="width: 12px; height: 12px; background: var(--primary); box-shadow: 0 0 10px var(--primary); animation: pulse-dot 1.5s infinite;"></div>
+                                        <span style="font-size: 13px; font-weight: 600; color: #fff;">Converting in Progress...</span>
+                                        <span style="font-size: 11px; color: var(--text-muted); text-align: center; padding: 0 16px;">${video.status_message || 'Transcribing and dubbing video...'}</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card-video-title" title="${video.title}">${video.title}</div>
+                                        <div class="card-badges">
+                                            <span class="badge">${video.target_language}</span>
+                                            <span class="badge" style="background: rgba(99, 102, 241, 0.2); color: var(--primary);">Processing</span>
+                                        </div>
+                                        <div style="font-size: 11px; color: var(--text-muted);">
+                                            Started ${new Date(video.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                                        </div>
+                                        <div class="card-actions">
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="switchNavTab('studio')">
+                                                View Live Progress
+                                            </button>
+                                            <button class="btn-outline" style="padding: 6px 10px; font-size: 12px; margin-left: auto; color: var(--error);" onclick="deleteVideoRecord(${video.id})">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            } else {
+                                card.innerHTML = `
+                                    <div class="card-video-box">
+                                        <video src="${videoSrc}" preload="none" controls></video>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card-video-title" title="${video.title}">${video.title}</div>
+                                        <div class="card-badges">
+                                            <span class="badge">${video.target_language}</span>
+                                            <span class="badge">${video.source_type === 'youtube' ? 'YouTube' : 'Upload'}</span>
+                                            ${isCloudinary ? '<span class="badge badge-cloudinary">Cloudinary</span>' : ''}
+                                        </div>
+                                        <div style="font-size: 11px; color: var(--text-muted);">
+                                            ${new Date(video.created_at).toLocaleDateString()} at ${new Date(video.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                                        </div>
+                                        <div class="card-actions">
+                                            <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick='playVideoFromLibrary(${JSON.stringify(video)})'>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                                Play in Studio
+                                            </button>
+                                            ${videoSrc ? `<button class="btn-outline" style="padding: 6px 10px; font-size: 12px; cursor: pointer;" onclick='downloadVideoFile("${videoSrc}", "${(video.title || "video").replace(/[^a-zA-Z0-9_-]/g, "_")}.mp4")'>Download</button>` : ''}
+                                            <button class="btn-outline" style="padding: 6px 10px; font-size: 12px; margin-left: auto; color: var(--error);" onclick="deleteVideoRecord(${video.id})">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            fragment.appendChild(card);
+                        });
+                    }
+
+                    // Single DOM swap — no blink
+                    grid.innerHTML = '';
+                    grid.appendChild(fragment);
+                } catch (err) {
+                    grid.innerHTML = '<div class="empty-state">Failed to load video library.</div>';
+                }
+            }, 80);
+        }
+
+        function playVideoFromLibrary(video) {
+            switchNavTab('studio');
+            loadVideoIntoMainPlayer(video);
+        }
+
+        async function deleteVideoRecord(videoId) {
+            if (!confirm('Are you sure you want to delete this video record?')) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/videos/${videoId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    loadUserVideos();
+                } else {
+                    alert('Failed to delete video.');
+                }
+            } catch (e) {
+                alert('Error deleting video.');
+            }
+        }
+
+        // -------------------------------------------------------------
+        // AI CHATBOT (RAG / CONTEXTUAL)
+        // -------------------------------------------------------------
+
+        function toggleChatWindow() {
+            document.getElementById('chat-window').classList.toggle('active');
+            if (document.getElementById('chat-window').classList.contains('active')) {
+                document.getElementById('chat-user-input').focus();
+            }
+        }
+
+        function openChatForCurrentVideo() {
+            document.getElementById('chat-window').classList.add('active');
+            document.getElementById('chat-user-input').focus();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            addChatMessage(text, 'user');
+
+            const botThinking = addChatMessage('Analyzing video transcript...', 'bot');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question: text,
+                        video_key: currentVideoContextKey
+                    })
+                });
+                const data = await res.json();
+                botThinking.textContent = data.answer || data.error || 'No response available.';
+            } catch (err) {
+                botThinking.textContent = 'Could not reach AI chat service. Check if backend is running.';
+            }
+        }
+
+        function addChatMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const msg = document.createElement('div');
+            msg.className = `chat-msg ${sender}`;
+            msg.textContent = text;
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+            return msg;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+flask
+flask-cors
+werkzeug
+whisper
+deep-translator
+gTTS
+requests
+joblib
+numpy
+scikit-learn
+openai-whisper
+sqlalchemy
+psycopg2-binary
+cloudinary
+python-dotenv
+pyjwt
+yt-dlp

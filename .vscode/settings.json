@@ -1,0 +1,25 @@
+{
+    "liveServer.settings.donotShowInfoMsg": true,
+    "liveServer.settings.donotVerifyTags": true,
+    "liveServer.settings.wait": 1000,
+    "liveServer.settings.ignoreFiles": [
+        "**/video/**",
+        "**/output_videos/**",
+        "**/temp_work/**",
+        "**/embeddings_data/**",
+        "**/*.mp4",
+        "**/*.mp3",
+        "**/*.wav",
+        "**/*.srt",
+        "**/*.joblib",
+        "**/*.db",
+        "**/*.sqlite",
+        "**/*.log",
+        "**/*.py",
+        "**/*.pyc",
+        "**/__pycache__/**",
+        "**/.venv/**",
+        "**/.git/**",
+        "**/.env"
+    ]
+}

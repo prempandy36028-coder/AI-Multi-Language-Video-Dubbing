@@ -1,0 +1,128 @@
+{""text"": " "Guys, "welcome" "back" "to" "100" "days" "of" "code". In todays video, well write our first python program. Because this is going "to" be a python program in which well understand each line. Well have a complete understanding "of" whats happening in our python program. And were going "to" write "it" from scratch. In the coming videos, well write very dangerous python programs from scratch. But this is going "to" be our first program. Lets go "to" the computer screen and lets get started. So Im in my day 4 Apple and today were going "to" write our first program. We had already written our first program. In fact, we have written many programs. But this is going "to" be the program that Im going "to" write character by character, word by word from scratch. So "it" has a different feeling. So what do you guys do first? Write print. Now let me tell you what is print in python programming. Print is a function. What is a function? Function is basically used "to" perform some tasks. Print is a function "to" invoke any function. We use our parentheses in this way. As you can see, after writing print, I opened a parenthesis here. And after that, I can close "it" in this way. And whatever I write in "it", I will get "it" printed. Suppose I write 7 here, then I will get 7 printed here. But do you know what we will do? We will write hello world. And you must have heard that hello world is python programming. When any "code" is written in any programming language, the first program that is written is "of" hello world. Now you guys see here that as soon as I wrote print hello world, a red line came. What is this? Invalid syntax. Lets run "it". What is this? From the initial error? Yes, do "it" from the initial error. We will learn only when we eat dhokras. So here you guys see I wrote print hello world. I got an error. Do you know why this error came? When you use print in python, you have "to" give "it" a valid object. Hello world is not a valid object in the eyes "of" python. Python says that I do not know what hello world is. Yes, but if you enclose that thing in a double quote, then python programming knows that you are talking about a string. Hello world is a string. And lets run "it" and see. And we have written our first program. We are getting "to" see hello world. You guys are seeing the output. We are getting "to" see hello world. Clap. Write congratulations in the comment for yourself and for me. This is the first program that we have written character by character. Very good. So far so good. If I write print and then I write 5 and then I run, then first "of" all I will get hello world and then I will get 5. We had run python in terminal. We saw that when I write python 3 in terminal and then print hello world, then I get everything by typing manually line by line. I have "to" do everything manually. Type one by one. You see, first I typed hello world. After that I typed print 5 here. So, will I type things one by one? No, I dont need "to" type one by one. I can make a script. Thats why I made this script named main.py. This script means that there will be line by line execution "of" our "code". If I have written hello world first, then I will get "to" see that. After that, print 5 will be executed. And as I write print by like this and then run, then I will get "to" see hello world, then 5, then bye. Because the script is executing line by line. Now we dont have "to" go into the implementation "of" how print is written. If you guys want "to" know what other uses "of" print are, you can see that here. As soon as I took my mouse here, "it" will tell me "to" give values. It will be an object. You can also give multiple values by typing comma. For example, I typed hello world, 7. So, you see, hello world. After that, 7 is written after space. Then the next statement is executed. Then the next statement is executed. And our script will be executed line by line. Can we print only with the help "of" Python programming language? No, we cant just print. We can do a lot "of" things. And this is the specialty "of" this course. It is going "to" tell you what we will do. But we are starting our first Python program. We are understanding things. What is the script? And when we execute a command here, we give "it" "to" the Python interpreter line by line. Anything in RAPL, "it" is called RAPL. When we write Python 3 here, Python 3 is called RAPL. This is read, evaluate, print loop. I will give "it" 8 plus 9. So, "it" will come after writing 17. But after that, I will have "to" write something else again. I will get its output. As I keep writing things, I will get its output. Ideally, we dont want "to" do this. Ideally, we want "to" process the sequence "of" instructions from Python. We want "to" tell Python, Python, do this work. Execute this first. Then execute this after that. Then do this. And assume that I bought okra for 10 rupees. And I bought 5 kilos. Or assume that I bought okra for 17 rupees. And I bought 13 kilos. So, I will say, Python, okra was 17 rupees per kilo. And here I bought 13 kilos. So, how much is "it"? Python will tell you. You can do some computations in print. For multiplication, you will have "to" put a star. Dont put an X by mistake. You will have "to" put a star. For dividing, this is the same. And then plus and minus are there. These are simple things. So, you try this. But here, see, "it" is made for 221 rupees. From which I bought vegetables. So, Python will do some computations for you. In the coming videos, we will learn more things. You stay in this course. I want "to" tell you that this course is not for anyone. If you cannot stay consistent daily. Or if you want "to" do things in a shortcut. Then this course is not for you. Because this course demands consistency. It demands that you practice. As you are watching the videos. And give your time. Come out "of" the day. And complete the "100" "days" "of" "code" challenge. You have "to" go till "100" the whole day. Keep giving your attendance in the comment below. That I am present. I will see each and every comment. If you want "to" learn in a very short time. And learn very quickly. Learn without practicing. Then this course is not for you. Because "it" demands practice. There is no elevator "of" success. You have "to" take stairs for success. And these are the stairs. And you have "to" climb these stairs with me for "100" "days". And trust me, "it" will be worth "it" at the "end". I will tell you those things with my years "of" experience. Which took me a lot "of" time "to" learn. And from the coming videos. We will actually do coding. We will write a lot "of" "code". Over the next few videos. And in fact over the next a lot "of" videos. Because we are going "to" do this challenge for "100" "days". Thats all for this video for now. If no one has accessed the playlist. Then definitely access "it". Bookmark "it". And save "it". Thats all for this video for now. Thank you so much guys for watching this video. And I will see you next time. Thank you so much.", "segments": [
+        {"id": 0, "seek": 0, "start": 0.0, "end": 3.2800000000000002, "text":  "Guys, welcome back to 100 days "of" "code"., "tokens": [
+                50364,
+                7855,
+                11,
+                2928,
+                646,
+                281,
+                2319,
+                1708,
+                295,
+                3089,
+                13,
+                50528
+            ], "temperature": 0.0, avg_logprob: -0.4449255307515462, compression_ratio: 1.9, no_speech_prob: 0.006143742240965366
+        },
+        {"id": 1, "seek": 0, "start": 3.2800000000000002, "end": 9.4, "text": " In todays video, well write our first python program.", "tokens": [
+                50528,
+                682,
+                965,
+                311,
+                960,
+                11,
+                321,
+                603,
+                2464,
+                527,
+                700,
+                38797,
+                1461,
+                13,
+                50834
+            ], "temperature": 0.0, avg_logprob: -0.4449255307515462, compression_ratio: 1.9, no_speech_prob: 0.006143742240965366
+        },
+        {"id": 2, "seek": 0, "start": 9.4, "end": 13.68, "text": " Because this is going "to" be a python program in which well understand each line.", "tokens": [
+                50834,
+                1436,
+                341,
+                307,
+                516,
+                281,
+                312,
+                257,
+                38797,
+                1461,
+                294,
+                597,
+                321,
+                603,
+                1223,
+                1184,
+                1622,
+                13,
+                51048
+            ], "temperature": 0.0, avg_logprob: -0.4449255307515462, compression_ratio: 1.9, no_speech_prob: 0.006143742240965366
+        },
+        {"id": 3, "seek": 0, "start": 13.68, "end": 17.080000000000002, "text": " Well have a complete understanding "of" whats happening in our python program.", "tokens": [
+                51048,
+                492,
+                603,
+                362,
+                257,
+                3566,
+                3701,
+                295,
+                437,
+                311,
+                2737,
+                294,
+                527,
+                38797,
+                1461,
+                13,
+                51218
+            ], "temperature": 0.0, avg_logprob: -0.4449255307515462, compression_ratio: 1.9, no_speech_prob: 0.006143742240965366
+        },
+        {"id": 4, "seek": 0, "start": 17.080000000000002, "end": 19.64, "text": " And were going "to" write "it" from scratch.", "tokens": [
+                51218,
+                400,
+                321,
+                434,
+                516,
+                281,
+                2464,
+                309,
+                490,
+                8459,
+                13,
+                51346
+            ], "temperature": 0.0, avg_logprob: -0.4449255307515462, compression_ratio: 1.9, no_speech_prob: 0.000.5762542156462974, compression_ratio: 1.688118811881188, no_speech_prob: 0.005191670265048742
+        },
+        {"id": 13, "seek": 3000, "start": 55.120000000000005, "end": 56.8, "text":  So what do you guys do first?, "tokens": [
+                51620,
+                407,
+                437,
+                360,
+                291,
+                1074,
+                360,
+                700,
+                30,
+                51704
+            ], "temperature": 0.0, avg_logprob: -0.5762542156462974, compression_ratio: 1.688118811881188, no_speech_prob: 0.005191670265048742
+        },
+        {"id": 14, "seek": 3000, "start": 56.8, "end": 57.8, "text":  Write print., "tokens": [
+                51704,
+                23499,
+                4482,
+                13,
+                51754
+            ], "temperature": 0.0, avg_logprob: -0.5762542156462974, compression_ratio: 1.688118811881188, no_speech_prob: 0.005191670265048742
+        },
+        {"id": 15, "seek": 5780, "start": 57.8, "end": 61.0, "text":  Now let me tell you what is print in python programming., "tokens": [
+                50364,
+                823,
+                718,
+                385,
+                980,
+                291,
+                437,
+                307,
+                4482,
+                294,
+                38797,
+                9410,
+                13,
+                50524
+            ], tem p
